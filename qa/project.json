@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "projectId": "qa-automation",
+  "suites": {
+    "smoke": {
+      "mode": "offline",
+      "path": "smoke"
+    }
+  }
+}

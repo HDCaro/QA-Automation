@@ -1,0 +1,39 @@
+{
+  "name": "qa-automation",
+  "version": "0.1.0",
+  "description": "Shared Playwright QA engine for independently versioned local projects.",
+  "scripts": {
+    "qa": "node scripts/qa.cjs",
+    "test": "npm run test:unit && npm run typecheck && npm run test:ui && npm run test:external",
+    "test:unit": "node --test tests/*.test.cjs",
+    "typecheck": "tsc --noEmit",
+    "test:ui": "node scripts/qa.cjs run --suite smoke --browser both",
+    "test:external": "node scripts/test-external.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  },
+  "private": true,
+  "exports": {
+    "./test": {
+      "import": {
+        "types": "./engine/test.d.mts",
+        "default": "./engine/test.mjs"
+      },
+      "require": {
+        "types": "./engine/test.d.cts",
+        "default": "./engine/test.cjs"
+      },
+      "default": "./engine/test.cjs"
+    }
+  },
+  "engines": {
+    "node": ">=26 <27"
+  }
+}
